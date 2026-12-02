@@ -1,0 +1,10 @@
+---
+services:
+  devcontainer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: /bin/sh -c "while sleep 1000; do :; done"  # Stop container from immediately exiting on creation
+    volumes:
+      - ..:/workspace:cached
+    working_dir: /workspace

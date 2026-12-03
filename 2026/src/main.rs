@@ -2,6 +2,7 @@ use std::env;
 use std::io::Error;
 
 mod day01;
+mod day02;
 
 fn main() -> Result<(), Error> {
     let args: Vec<String> = env::args().collect();
@@ -14,6 +15,7 @@ fn main() -> Result<(), Error> {
 
     match day {
         1 => day01::run(),
+        2 => day02::run(),
         _ => panic!("Day {} is not implemented", day),
     }
 }

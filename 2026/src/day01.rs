@@ -1,7 +1,7 @@
 use std::{collections::BTreeMap, io::Error};
 
-fn main() -> Result<(), Error> {
-    let inputs: Vec<i64> = include_str!("../input.txt")
+pub fn run() -> Result<(), Error> {
+    let inputs: Vec<i64> = include_str!("../inputs/day01.txt")
         .lines()
         .map(|line| line.parse::<i64>().unwrap())
         .collect();

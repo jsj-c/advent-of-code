@@ -1,5 +1,6 @@
 use std::env;
 use std::io::Error;
+use std::time::Instant;
 
 mod day01;
 mod day02;
@@ -7,21 +8,40 @@ mod day02;
 fn main() -> Result<(), Error> {
     let args: Vec<String> = env::args().collect();
 
-    let day: u32 = args
-        .get(1)
-        .expect("Usage: cargo run -- <day>")
-        .parse()
-        .expect("Day must be a number");
+    let days_to_run: Vec<u32> = {
+        let day_arg = args.get(1).expect("Usage: cargo run -- <day/all>");
+        let mut day_vec = Vec::new();
+        if day_arg == "all" {
+            day_vec.push(1);
+            day_vec.push(2);
+        } else {
+            let day: u32 = day_arg.parse().expect("Day must be a number or 'all'");
+            day_vec.push(day);
+        }
+        day_vec
+    };
 
-    let day_result = match day {
-        1 => day01::run(),
-        2 => day02::run(),
-        _ => panic!("Day {} is not implemented", day),
+    let total_start = Instant::now();
+    for day in &days_to_run {
+        let day_start = Instant::now();
+
+        let (result_part1, result_part2) = match day {
+            1 => day01::run(),
+            2 => day02::run(),
+            _ => panic!("Day {} is not implemented", day),
+        }
+        .unwrap();
+
+        let day_elapsed = day_start.elapsed();
+
+        println!(
+            "Day {} finished (in {:?}): [{}, {}]",
+            day, day_elapsed, result_part1, result_part2
+        );
     }
-    .unwrap();
-
-    println!("Part 1 result = {}", day_result.0);
-    println!("Part 2 result = {}", day_result.1);
-
+    if days_to_run.len() > 1 {
+        let total_elapsed = total_start.elapsed();
+        println!("Total runtime: {:?}", total_elapsed);
+    }
     Ok(())
 }

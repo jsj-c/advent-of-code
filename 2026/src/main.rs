@@ -4,6 +4,7 @@ use std::time::Instant;
 
 mod day01;
 mod day02;
+mod solution;
 
 fn main() -> Result<(), Error> {
     let args: Vec<String> = env::args().collect();
@@ -23,20 +24,20 @@ fn main() -> Result<(), Error> {
 
     let total_start = Instant::now();
     for day in &days_to_run {
-        let day_start = Instant::now();
-
-        let (result_part1, result_part2) = match day {
+        let solution = match day {
             1 => day01::run(),
             2 => day02::run(),
             _ => panic!("Day {} is not implemented", day),
         }
         .unwrap();
 
-        let day_elapsed = day_start.elapsed();
-
         println!(
-            "Day {} finished (in {:?}): [{}, {}]",
-            day, day_elapsed, result_part1, result_part2
+            "Day {} Part 1 finished (in {:?}):\t{}",
+            day, &solution.part1.duration, &solution.part1.result
+        );
+        println!(
+            "Day {} Part 2 finished (in {:?}):\t{}",
+            day, &solution.part2.duration, &solution.part2.result
         );
     }
     if days_to_run.len() > 1 {

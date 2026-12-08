@@ -1,4 +1,6 @@
-use std::io::Error;
+use std::{io::Error, time::Instant};
+
+use crate::solution::{DaySolution, PartSolution};
 
 const WAYPOINTS: &str = "roygbv";
 const WAYPOINTS_SIZE: usize = WAYPOINTS.len();
@@ -21,7 +23,8 @@ fn get_distance(start: char, dest: char) -> usize {
     distance
 }
 
-pub fn run() -> Result<(String, String), Error> {
+pub fn run() -> Result<DaySolution, Error> {
+    let part1_start = Instant::now();
     const RAW_INPUT: &str = include_str!("../inputs/day02.txt");
     let starting_point = WAYPOINTS.chars().nth(0).unwrap();
 
@@ -33,6 +36,13 @@ pub fn run() -> Result<(String, String), Error> {
         .windows(2)
         .map(|pair| get_distance(pair[0], pair[1]))
         .sum();
+
+    let part1_solution = PartSolution {
+        result: result_part1.to_string(),
+        duration: part1_start.elapsed(),
+    };
+
+    let part2_start = Instant::now();
 
     // Array of counts per possible waypoint e.g. [r, o ,y, g, b, v]
     let mut frequencies: [usize; WAYPOINTS_SIZE] = [0; WAYPOINTS_SIZE];
@@ -57,7 +67,13 @@ pub fn run() -> Result<(String, String), Error> {
         carry = 0
     }
 
-    let result_part2 = longest_distance;
+    let part2_solution = PartSolution {
+        result: longest_distance.to_string(),
+        duration: part2_start.elapsed(),
+    };
 
-    Ok((result_part1.to_string(), result_part2.to_string()))
+    Ok(DaySolution {
+        part1: part1_solution,
+        part2: part2_solution,
+    })
 }

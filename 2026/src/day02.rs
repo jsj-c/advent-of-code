@@ -21,7 +21,7 @@ fn get_distance(start: char, dest: char) -> usize {
     distance
 }
 
-pub fn run() -> Result<(), Error> {
+pub fn run() -> Result<(String, String), Error> {
     const RAW_INPUT: &str = include_str!("../inputs/day02.txt");
     let starting_point = WAYPOINTS.chars().nth(0).unwrap();
 
@@ -29,13 +29,10 @@ pub fn run() -> Result<(), Error> {
     let waypoints_str: String = starting_point.to_string() + RAW_INPUT.trim();
     let waypoints: Vec<char> = waypoints_str.chars().collect();
 
-    let total_distance: usize = waypoints
+    let result_part1: usize = waypoints
         .windows(2)
         .map(|pair| get_distance(pair[0], pair[1]))
         .sum();
-
-    println!("====== Part 1");
-    println!("Total distance: {}", total_distance);
 
     // Array of counts per possible waypoint e.g. [r, o ,y, g, b, v]
     let mut frequencies: [usize; WAYPOINTS_SIZE] = [0; WAYPOINTS_SIZE];
@@ -60,8 +57,7 @@ pub fn run() -> Result<(), Error> {
         carry = 0
     }
 
-    println!("====== Part 2");
-    println!("Longest distance: {}", longest_distance);
+    let result_part2 = longest_distance;
 
-    Ok(())
+    Ok((result_part1.to_string(), result_part2.to_string()))
 }

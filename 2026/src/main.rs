@@ -13,9 +13,15 @@ fn main() -> Result<(), Error> {
         .parse()
         .expect("Day must be a number");
 
-    match day {
+    let day_result = match day {
         1 => day01::run(),
         2 => day02::run(),
         _ => panic!("Day {} is not implemented", day),
     }
+    .unwrap();
+
+    println!("Part 1 result = {}", day_result.0);
+    println!("Part 2 result = {}", day_result.1);
+
+    Ok(())
 }

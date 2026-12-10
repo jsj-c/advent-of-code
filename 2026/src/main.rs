@@ -4,6 +4,7 @@ use std::time::Instant;
 
 mod day01;
 mod day02;
+mod day03;
 mod solution;
 
 fn main() -> Result<(), Error> {
@@ -15,6 +16,7 @@ fn main() -> Result<(), Error> {
         if day_arg == "all" {
             day_vec.push(1);
             day_vec.push(2);
+            day_vec.push(3);
         } else {
             let day: u32 = day_arg.parse().expect("Day must be a number or 'all'");
             day_vec.push(day);
@@ -27,6 +29,7 @@ fn main() -> Result<(), Error> {
         let solution = match day {
             1 => day01::run(),
             2 => day02::run(),
+            3 => day03::run(),
             _ => panic!("Day {} is not implemented", day),
         }
         .unwrap();

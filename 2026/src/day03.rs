@@ -11,19 +11,30 @@ pub fn run() -> Result<DaySolution, Error> {
         .map(|line| line.chars().collect())
         .collect();
 
-    // Assuming a square grid here
-    let grid_dimensions = grid.len();
+    // Turn grid of chars into grid of indices where hashes are
+    let indices: Vec<Vec<usize>> = grid
+        .iter()
+        .map(|row| {
+            row.iter()
+                .enumerate()
+                .filter(|(_, x)| **x == '#')
+                .map(|(i, _)| i)
+                .collect()
+        })
+        .collect();
 
     let mut squares_count = 0;
-    for row_idx in 0..grid_dimensions {
-        for square_size in 1..grid_dimensions - row_idx {
-            for col_idx in 0..grid_dimensions - square_size {
-                if grid[row_idx][col_idx] == '#'
-                    && grid[row_idx][col_idx + square_size] == '#'
-                    && grid[row_idx + square_size][col_idx] == '#'
-                    && grid[row_idx + square_size][col_idx + square_size] == '#'
-                {
-                    squares_count += 1;
+    for top_row in 0..indices.len() {
+        for top_left in 0..(indices[top_row].len() - 1) {
+            for top_right in (top_left + 1)..indices[top_row].len() {
+                let diff = indices[top_row][top_right] - indices[top_row][top_left];
+                if top_row + diff < indices.len() {
+                    let bottom_row = &indices[top_row + diff];
+                    if bottom_row.contains(&indices[top_row][top_left])
+                        && bottom_row.contains(&indices[top_row][top_right])
+                    {
+                        squares_count += 1;
+                    }
                 }
             }
         }
@@ -33,6 +44,7 @@ pub fn run() -> Result<DaySolution, Error> {
         result: squares_count.to_string(),
         duration: part1_start.elapsed(),
     };
+
     let part2_start = Instant::now();
     let part2_solution = PartSolution {
         result: String::from("NOT IMPLEMENTED"),
